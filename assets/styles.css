@@ -1,0 +1,611 @@
+/* Keystroke Auth System — console theme.
+   Tokens first, then Streamlit chrome, then components.
+   These are the dark tokens; light.css overrides the :root block on top. */
+
+:root {
+  --plane: #0b0b0d;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --surface-3: #202026;
+
+  --line: #26262b;
+  --line-soft: #1c1c21;
+
+  --ink: #f2f2f0;
+  --ink-2: #a3a39c;
+  --ink-3: #6e6e68;
+
+  --accent: #3987e5;
+  --accent-soft: rgba(57, 135, 229, 0.14);
+  --accent-2: #d95926;
+
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #d03b3b;
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --r: 6px;
+}
+
+/* ---------- Streamlit chrome ---------- */
+
+.stApp {
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(57, 135, 229, 0.07), transparent 60%),
+    var(--plane);
+  font-family: var(--sans);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+  height: 0;
+}
+
+.block-container {
+  padding-top: 2.4rem;
+  padding-bottom: 4rem;
+  max-width: 1320px;
+}
+
+[data-testid="stSidebar"] {
+  background: #0e0e11;
+  border-right: 1px solid var(--line);
+}
+
+[data-testid="stSidebar"] .block-container,
+[data-testid="stSidebarUserContent"] {
+  padding-top: 1.6rem;
+}
+
+#MainMenu, footer, [data-testid="stStatusWidget"] { visibility: hidden; }
+
+/* Panels — st.container(border=True) draws its border on stVerticalBlock.
+   Only the colour is set here: blocks without a border have 0 width, so this
+   is inert for them and no background is painted where it isn't wanted. */
+[data-testid="stVerticalBlock"] { border-color: var(--line) !important; }
+
+/* Headings */
+h1, h2, h3, h4 { font-family: var(--sans); letter-spacing: -0.015em; }
+
+/* Text inputs */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.7rem;
+}
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+/* Every widget label, one rule — option labels are a different testid, so
+   they keep their sentence case. */
+label[data-testid="stWidgetLabel"] p {
+  font-family: var(--mono);
+  font-size: 0.68rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--ink-3) !important;
+  font-weight: 500;
+}
+/* Multiselect chips — quiet, not primary-blue blocks */
+[data-baseweb="tag"] {
+  background: var(--surface-3) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 0.68rem !important;
+  border-radius: 4px !important;
+}
+[data-baseweb="tag"] span[role="presentation"] { color: var(--ink-3) !important; }
+
+/* Buttons — matched on the base testid so the file uploader's button and any
+   other Streamlit-owned button are covered too, not just st.button. */
+button[data-testid^="stBaseButton-"] {
+  border-radius: var(--r) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+button[data-testid^="stBaseButton-"]:hover {
+  background: var(--surface-3) !important;
+  color: var(--ink) !important;
+}
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #04070c !important;
+  font-weight: 600;
+}
+button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+  background: #4c95ec !important;
+  border-color: #4c95ec !important;
+}
+
+/* Segmented control / pills */
+[data-testid="stButtonGroup"] button {
+  font-family: var(--mono);
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-3) !important;
+}
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stButtonGroup"] button[aria-pressed="true"] {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--ink) !important;
+}
+
+/* Streamlit paints widget internals from its own base theme, which the in-app
+   toggle cannot reach. Repaint those surfaces from tokens so both modes hold. */
+
+/* The page plane itself — .stApp does not cover every pixel of body. */
+body { background: var(--plane); }
+
+/* Text input shell */
+[data-testid="stTextInputRootElement"] {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+}
+
+/* Selectbox is a React-Aria combobox (not baseweb); multiselect is still baseweb. */
+[data-testid="stSelectbox"] .react-aria-ComboBox [role="group"] {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r);
+}
+[data-testid="stSelectbox"] input {
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+[data-testid="stSelectbox"] button { color: var(--ink-3) !important; }
+[data-testid="stSelectbox"] button svg { fill: var(--ink-3); }
+.react-aria-Popover, .react-aria-ListBox {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r);
+  color: var(--ink) !important;
+}
+.react-aria-ListBox [role="option"] {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-2) !important;
+}
+.react-aria-ListBox [role="option"][data-focused],
+.react-aria-ListBox [role="option"][data-selected] {
+  background: var(--surface-3) !important;
+  color: var(--ink) !important;
+}
+[data-baseweb="select"] > div {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+[data-baseweb="select"] svg { fill: var(--ink-3); }
+
+/* Chart hover toolbar */
+[data-testid="stElementToolbar"],
+[data-testid="stElementToolbarButtonContainer"] {
+  background: var(--surface-2) !important;
+  border-radius: var(--r);
+}
+[data-testid="stTextInput"] button,
+[data-testid="stNumberInput"] button {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--ink-2) !important;
+}
+[data-testid="stTextInput"] button { background: transparent !important; border: 0 !important; }
+
+/* Checkbox text sits in a div (not a label), so the widget-label rule above
+   misses it — colour it here without changing its sentence case. */
+[data-testid="stCheckbox"] [data-testid="stWidgetLabel"] p {
+  color: var(--ink-2) !important;
+  font-size: 0.82rem !important;
+}
+
+/* Checkbox: label children are [hidden input, box, label text] */
+[data-testid="stCheckbox"] label > div:first-of-type {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 3px;
+}
+[data-testid="stCheckbox"] label[data-selected="true"] > div:first-of-type {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Slider */
+[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
+  border: 2px solid var(--plane);
+}
+[data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--ink-3);
+}
+
+/* Select */
+[data-baseweb="select"] > div {
+  background: var(--surface-2);
+  border-color: var(--line);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+/* Tabs */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  gap: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+[data-testid="stTab"] {
+  padding: 0 0 0.7rem 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3) !important;
+}
+[data-testid="stTab"] p { color: inherit !important; font-size: 0.72rem !important; }
+[data-testid="stTab"][aria-selected="true"] { color: var(--ink) !important; }
+[data-baseweb="tab-highlight"],
+[data-testid="stTabHighlight"] { background: var(--accent) !important; height: 1px; }
+
+/* Popovers, menus, tooltips — driven by tokens so they follow the toggle
+   rather than whichever base theme Streamlit happens to be running. */
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="popover"] ul[role="listbox"],
+[data-baseweb="menu"] {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+[data-baseweb="menu"] li {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+[data-baseweb="menu"] li:hover { background: var(--surface-3); color: var(--ink); }
+[data-baseweb="tooltip"] div {
+  background: var(--surface-3) !important;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  border: 1px solid var(--line);
+}
+
+/* File uploader */
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+}
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--ink-3);
+}
+
+/* Expander */
+[data-testid="stExpander"] details {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+[data-testid="stExpander"] summary p {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+hr { border-color: var(--line-soft); }
+
+/* ---------- Sidebar identity & nav ---------- */
+
+.cl-brand { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.2rem; }
+.cl-brand-mark {
+  width: 26px; height: 26px; border-radius: 5px;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, #1b2b45, #16161a);
+  position: relative; flex: none;
+}
+.cl-brand-mark::after {
+  content: ""; position: absolute; inset: 7px;
+  border: 1.5px solid var(--accent); border-radius: 50%;
+  border-right-color: transparent; border-bottom-color: transparent;
+  transform: rotate(30deg);
+}
+.cl-brand-name {
+  font-family: var(--sans); font-size: 1rem; font-weight: 650;
+  letter-spacing: -0.01em; color: var(--ink); line-height: 1.1;
+}
+.cl-brand-sub {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+
+.cl-navlabel {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin: 1.6rem 0 0.5rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { gap: 0.15rem; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"] {
+  padding: 0.42rem 0.6rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: background 110ms ease;
+}
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover { background: #16161a; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] p {
+  font-family: var(--mono) !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.04em;
+  text-transform: none !important;
+  color: var(--ink-2) !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] p { color: var(--ink) !important; }
+/* Drop the radio dot — the row itself carries selection */
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div > div:first-child { display: none; }
+
+.cl-sidefoot {
+  margin-top: 1.4rem; padding-top: 0.9rem; border-top: 1px solid var(--line-soft);
+  font-family: var(--mono); font-size: 0.64rem; color: var(--ink-3); line-height: 1.9;
+}
+.cl-sidefoot span { color: var(--ink-2); }
+
+/* ---------- Page header ---------- */
+
+/* These render as real h1/p/code inside a markdown container, which Streamlit
+   colours from its own base theme at a higher specificity — hence !important,
+   so the mode toggle wins whichever base is running underneath. */
+.cl-eyebrow {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--ink-3) !important; margin-bottom: 0.5rem;
+}
+.cl-title {
+  font-size: 1.72rem; font-weight: 640; letter-spacing: -0.025em;
+  color: var(--ink) !important; line-height: 1.15; margin: 0; padding: 0;
+}
+.cl-lede {
+  font-size: 0.9rem; color: var(--ink-2) !important; max-width: 62ch;
+  line-height: 1.6; margin: 0.55rem 0 0;
+}
+.cl-rule { height: 1px; background: var(--line-soft); margin: 1.5rem 0 1.4rem; }
+
+/* ---------- Section head ---------- */
+
+.cl-sec { display: flex; align-items: baseline; gap: 0.8rem; margin: 0 0 0.85rem; }
+.cl-sec-t {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink); white-space: nowrap;
+}
+.cl-sec-c { font-size: 0.76rem; color: var(--ink-3); }
+.cl-sec-line { flex: 1; height: 1px; background: var(--line-soft); }
+
+/* ---------- Stat tiles ---------- */
+
+.cl-stats { display: grid; gap: 1px; background: var(--line-soft); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.cl-stat { background: var(--surface); padding: 0.95rem 1.1rem; }
+.cl-stat-l {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.45rem;
+}
+.cl-stat-v {
+  font-size: 1.5rem; font-weight: 600; color: var(--ink);
+  letter-spacing: -0.02em; line-height: 1;
+}
+.cl-stat-v small { font-size: 0.82rem; font-weight: 500; color: var(--ink-2); margin-left: 0.18rem; letter-spacing: 0; }
+.cl-stat-d { font-family: var(--mono); font-size: 0.66rem; margin-top: 0.42rem; color: var(--ink-3); }
+.cl-stat-d.up { color: var(--good); }
+.cl-stat-d.down { color: var(--critical); }
+
+/* ---------- Verdict banner ---------- */
+
+.cl-verdict {
+  border: 1px solid var(--line); border-left-width: 3px;
+  border-radius: var(--r); padding: 1.05rem 1.2rem;
+  background: var(--surface); display: flex; gap: 0.95rem; align-items: flex-start;
+}
+.cl-verdict.deny { border-left-color: var(--critical); background: linear-gradient(90deg, rgba(208, 59, 59, 0.10), var(--surface) 42%); }
+.cl-verdict.allow { border-left-color: var(--good); background: linear-gradient(90deg, rgba(12, 163, 12, 0.09), var(--surface) 42%); }
+.cl-verdict.idle { border-left-color: var(--line); }
+.cl-verdict-glyph {
+  width: 26px; height: 26px; border-radius: 50%; flex: none; margin-top: 1px;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+}
+.cl-verdict.deny .cl-verdict-glyph { color: var(--critical); border: 1.5px solid var(--critical); }
+.cl-verdict.allow .cl-verdict-glyph { color: var(--good); border: 1.5px solid var(--good); }
+.cl-verdict.idle .cl-verdict-glyph { color: var(--ink-3); border: 1.5px solid var(--line); }
+.cl-verdict-h {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.11em;
+  text-transform: uppercase; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem;
+}
+.cl-verdict-b { font-size: 0.82rem; color: var(--ink-2) !important; line-height: 1.55; }
+.cl-verdict-b code {
+  font-family: var(--mono); font-size: 0.76rem; color: var(--ink) !important;
+  background: var(--surface-2) !important; padding: 0.06rem 0.32rem; border-radius: 3px;
+}
+
+/* ---------- Tags ---------- */
+
+.cl-tag {
+  display: inline-flex; align-items: center; gap: 0.36rem;
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 100px;
+  padding: 0.2rem 0.6rem; background: var(--surface-2);
+}
+.cl-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); display: inline-block; }
+.cl-tag.good i { background: var(--good); }
+.cl-tag.warn i { background: var(--warning); }
+.cl-tag.crit i { background: var(--critical); }
+.cl-tag.info i { background: var(--accent); }
+.cl-tagrow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* ---------- Key strip ---------- */
+
+.cl-keys { display: flex; gap: 4px; align-items: flex-end; flex-wrap: wrap; }
+.cl-key { width: 46px; }
+.cl-key-cap {
+  height: 34px; border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 5px; background: var(--surface-2);
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.82rem; color: var(--ink);
+}
+.cl-key-cap.wide { letter-spacing: 0; font-size: 0.6rem; color: var(--ink-3); }
+.cl-key-bar {
+  height: 78px; display: flex; align-items: flex-end; justify-content: center;
+  border-bottom: 1px solid var(--line); margin-bottom: 6px;
+}
+.cl-key-bar span {
+  width: 18px; background: var(--accent); border-radius: 3px 3px 0 0;
+  display: block; min-height: 2px;
+}
+.cl-key-bar span.hot { background: var(--critical); }
+.cl-key-cap.hot { border-bottom-color: var(--critical); }
+.cl-key-ms {
+  font-family: var(--mono); font-size: 0.56rem; color: var(--ink-3);
+  text-align: center; margin-top: 4px; font-variant-numeric: tabular-nums;
+}
+.cl-key-ms.hot { color: var(--ink-2); }
+
+/* ---------- Meter ---------- */
+
+.cl-meter-top {
+  display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;
+}
+.cl-meter-v { font-size: 1.9rem; font-weight: 620; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+.cl-meter-v small { font-size: 0.78rem; color: var(--ink-3); font-weight: 500; margin-left: 0.25rem; }
+.cl-meter-t { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.cl-meter-track {
+  position: relative; height: 8px; border-radius: 100px;
+  background: #1c2b40; overflow: visible;
+}
+.cl-meter-fill { height: 100%; border-radius: 100px; background: var(--accent); }
+.cl-meter-fill.crit { background: var(--critical); }
+.cl-meter-mark {
+  position: absolute; top: -4px; width: 2px; height: 16px;
+  background: var(--ink-2); border-radius: 1px;
+}
+.cl-meter-foot {
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 0.58rem; color: var(--ink-3);
+  margin-top: 0.5rem; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Log ---------- */
+
+.cl-log {
+  font-family: var(--mono); font-size: 0.7rem; line-height: 2.05;
+  color: var(--ink-2); max-height: 260px; overflow-y: auto;
+}
+.cl-log-row { display: flex; gap: 0.75rem; border-bottom: 1px solid var(--line-soft); padding: 0.1rem 0; }
+.cl-log-row:last-child { border-bottom: 0; }
+.cl-log-t { color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+.cl-log-k { flex: none; width: 62px; letter-spacing: 0.08em; font-size: 0.62rem; padding-top: 1px; }
+.cl-log-k.ok { color: var(--good); }
+.cl-log-k.no { color: var(--critical); }
+.cl-log-k.wa { color: var(--warning); }
+.cl-log-m { color: var(--ink-2); }
+
+/* ---------- Table ---------- */
+
+.cl-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.cl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+.cl-table th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.cl-table td {
+  color: var(--ink-2);
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+.cl-table tbody tr:last-child td { border-bottom: 0; }
+.cl-table tbody tr:hover td { background: var(--surface-2); color: var(--ink); }
+.cl-table .r { text-align: right; }
+
+/* ---------- Key/value list ---------- */
+
+.cl-kv { font-family: var(--mono); font-size: 0.72rem; }
+.cl-kv-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.42rem 0; border-bottom: 1px solid var(--line-soft);
+}
+.cl-kv-row:last-child { border-bottom: 0; }
+.cl-kv-k { color: var(--ink-3); letter-spacing: 0.04em; }
+.cl-kv-v { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- Matrix ---------- */
+
+.cl-mx { display: grid; grid-template-columns: 84px 1fr 1fr; gap: 1px; background: var(--line-soft); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.cl-mx div { background: var(--surface); padding: 0.7rem 0.8rem; font-family: var(--mono); font-size: 0.72rem; }
+.cl-mx .h { color: var(--ink-3); font-size: 0.58rem; letter-spacing: 0.13em; text-transform: uppercase; }
+.cl-mx .n { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cl-mx .n.dim { color: var(--ink-3); }
+.cl-mx .n.bad { color: var(--critical); }
+
+/* ---------- Misc ---------- */
+
+.cl-note {
+  font-family: var(--mono); font-size: 0.64rem; color: var(--ink-3);
+  letter-spacing: 0.03em; line-height: 1.8;
+}
+.cl-empty {
+  border: 1px dashed var(--line); border-radius: var(--r);
+  padding: 2.2rem 1rem; text-align: center;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
